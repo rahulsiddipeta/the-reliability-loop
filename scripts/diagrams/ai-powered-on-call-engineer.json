@@ -1,0 +1,69 @@
+{
+  "title": "The AI-Powered On-Call Engineer",
+  "accent": "Reality vs. Hype",
+  "subtitle": "AI trims toil, surfaces links, but SLOs and roles still anchor on-call.",
+  "panels": [
+    {
+      "heading": "The Shortcut Myth",
+      "caption": "Pitches promise zero noise and auto fixes via summaries, patterns, and tool calls.",
+      "tone": "warn",
+      "nodes": [
+        "Alert storm",
+        "Magic agent",
+        "Hands off prod"
+      ],
+      "note": "Oversold autonomy hides setup and risk; humans still own safety."
+    },
+    {
+      "heading": "What Changes, What Stays",
+      "caption": "AI reduces toil and links signals; roles, handoffs, and duty stay human.",
+      "tone": "info",
+      "nodes": [
+        "Less toil",
+        "Clear links",
+        "Human owner"
+      ],
+      "note": "Sociotechnical shifts matter most: comms, confidence, and coord."
+    },
+    {
+      "heading": "Supervised, Policy-First AI",
+      "caption": "Separate propose from act; verify scope, gate impact, and version prompts, not heroics.",
+      "tone": "ok",
+      "nodes": [
+        "Model proposes",
+        "Policy checks",
+        "Human approves"
+      ],
+      "note": "Use scopes, gates, and audit trails; favor reversals over writes."
+    }
+  ],
+  "strip_title": "Rollout and safeguards for useful, safe on-call AI",
+  "strip_caption": "Adopt assistants like any prod change: gate, verify, version, and measure for drift.",
+  "steps": [
+    {
+      "label": "Start read-only",
+      "detail": "Shadow triage; compare with humans.",
+      "tone": "info"
+    },
+    {
+      "label": "Split propose and act",
+      "detail": "Typed payloads; reject weak proofs.",
+      "tone": "ok"
+    },
+    {
+      "label": "Demand two signals",
+      "detail": "Health and control checks agree.",
+      "tone": "warn"
+    },
+    {
+      "label": "Stage by impact class",
+      "detail": "From summary to gated fixes; audit.",
+      "tone": "ok"
+    },
+    {
+      "label": "Measure continuously",
+      "detail": "Bench past cases; watch drift and regress.",
+      "tone": "ok"
+    }
+  ]
+}
