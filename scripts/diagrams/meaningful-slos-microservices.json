@@ -1,0 +1,69 @@
+{
+  "title": "How to Design Meaningful SLOs",
+  "accent": "for Microservices",
+  "subtitle": "Tie SLOs to user outcomes, measure honestly, and alert to protect budget.",
+  "panels": [
+    {
+      "heading": "The Local Green Trap",
+      "caption": "Per-service metrics look fine while end-user journeys fail from fanout and tails.",
+      "tone": "warn",
+      "nodes": [
+        "Per service SLI",
+        "Fanout tails",
+        "User journey"
+      ],
+      "note": "A green backend can mask a failing promise; center on user outcomes."
+    },
+    {
+      "heading": "What to Measure Honestly",
+      "caption": "Define SLIs on the promise; scope the population; fix sampling and buckets.",
+      "tone": "info",
+      "nodes": [
+        "Promise SLI",
+        "Clean population",
+        "True measure"
+      ],
+      "note": "Measure only successes for latency; count real failures for availability."
+    },
+    {
+      "heading": "Protect the Budget",
+      "caption": "Pick targets and windows; split budgets; alert on multi-window burn.",
+      "tone": "ok",
+      "nodes": [
+        "Targets set",
+        "Budgets split",
+        "Burn alerts"
+      ],
+      "note": "Page for fast burn; ticket for slow burn; mask low-traffic noise."
+    }
+  ],
+  "strip_title": "From vague metrics to a real user promise",
+  "strip_caption": "Make SLOs user-centered, measured honestly, and defended by budget-aware alerts.",
+  "steps": [
+    {
+      "label": "State the user promise",
+      "detail": "Outcome plus time bound for a clear group.",
+      "tone": "ok"
+    },
+    {
+      "label": "Define precise SLIs",
+      "detail": "Good event rules; success-only latency.",
+      "tone": "info"
+    },
+    {
+      "label": "Scope and measure points",
+      "detail": "Pick endpoints; client vs server view.",
+      "tone": "info"
+    },
+    {
+      "label": "Build truthful measures",
+      "detail": "Fix sampling; tune buckets near threshold.",
+      "tone": "info"
+    },
+    {
+      "label": "Targets, budgets, alerts",
+      "detail": "Use burn-rate pages; mask low-traffic.",
+      "tone": "ok"
+    }
+  ]
+}
