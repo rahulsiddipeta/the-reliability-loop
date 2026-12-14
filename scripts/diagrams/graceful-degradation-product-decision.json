@@ -1,0 +1,69 @@
+{
+  "title": "Graceful Degradation Is",
+  "accent": "a Product Decision",
+  "subtitle": "Decide what each journey can still promise before choosing how it falls back.",
+  "panels": [
+    {
+      "heading": "A 200 Isn't a Kept Promise",
+      "caption": "A fallback can return HTTP success even when checkout can't establish what the user owes.",
+      "tone": "warn",
+      "nodes": [
+        "Shipping lookup",
+        "Missing charge",
+        "HTTP success"
+      ],
+      "note": "A shipping charge may be one line on screen, but it's part of the total the user approves."
+    },
+    {
+      "heading": "Keep Browsing, Stop Payment",
+      "caption": "Show the item without a delivery estimate; keep the cart but stop before authorization.",
+      "tone": "info",
+      "nodes": [
+        "Catalog shown",
+        "Estimate omitted",
+        "Payment blocked"
+      ],
+      "note": "Omit the estimate, not the binding total. Tell the customer when delivery will be checked."
+    },
+    {
+      "heading": "Isolate, Then Restore",
+      "caption": "Skip estimates when their own pool is full, then restore them with a bounded traffic share.",
+      "tone": "ok",
+      "nodes": [
+        "Estimate limit",
+        "Optional skip",
+        "Gradual return"
+      ],
+      "note": "A timeout can end the wait without freeing capacity. Verify that cancellation stops work."
+    }
+  ],
+  "strip_title": "Turn Journey Promises Into Operating Rules",
+  "strip_caption": "Agree on supported modes before an outage, then track what each journey kept and what customers lost.",
+  "steps": [
+    {
+      "label": "Define the contract",
+      "detail": "Set what stays, goes, or must stop.",
+      "tone": "ok"
+    },
+    {
+      "label": "Test mode changes",
+      "detail": "Test checkout after degraded browsing.",
+      "tone": "ok"
+    },
+    {
+      "label": "Limit estimate work",
+      "detail": "Skip a full pool rather than retry.",
+      "tone": "ok"
+    },
+    {
+      "label": "Ramp estimates back",
+      "detail": "Watch latency and pool saturation.",
+      "tone": "ok"
+    },
+    {
+      "label": "Count lost outcomes",
+      "detail": "Count skipped estimates and blocked carts.",
+      "tone": "ok"
+    }
+  ]
+}
