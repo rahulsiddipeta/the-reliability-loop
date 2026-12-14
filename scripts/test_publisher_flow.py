@@ -124,7 +124,7 @@ class TestModelAndRevision(unittest.TestCase):
     def test_unavailable_model_falls_back_to_mini(self):
         import urllib.error
         unavailable = urllib.error.HTTPError("u", 404, "model_not_found", {}, None)
-        with patch.object(publish, "MODEL", "gpt-5"), \
+        with patch.object(publish, "MODEL", "gpt-6.2-sol"), \
              patch.object(publish, "_ask_llm", side_effect=[unavailable, {"ok": True}]) as ask:
             self.assertEqual(publish.ask_llm("s", "u"), {"ok": True})
             self.assertEqual(publish.MODEL, publish.FALLBACK_MODEL)

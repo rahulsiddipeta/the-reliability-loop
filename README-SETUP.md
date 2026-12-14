@@ -5,7 +5,7 @@ Copy `.github/workflows/publish-articles.yml`, `scripts/publish.py`, and `script
 
 ## Required GitHub configuration
 1. Repository → Settings → Secrets and variables → Actions → New repository secret: `OPENAI_API_KEY` (your OpenAI API platform key; never commit it).
-2. Optional repository variable `OPENAI_MODEL` (default `gpt-4.1`). Verify model access and pricing in your API account.
+2. Optional repository variable `OPENAI_MODEL` (default `gpt-6.2-sol`, falling back to `gpt-6.1-terra`). Verify model access and pricing in your API account.
 3. Repository → Settings → Actions → General → Workflow permissions: **Read and write permissions**.
 4. Confirm `main` accepts pushes from GitHub Actions. Branch protection/rulesets can block automatic commits.
 5. Confirm Cloudflare's existing GitHub integration deploys commits to `main`. Some CI integrations do not trigger downstream GitHub Actions on `GITHUB_TOKEN` commits, but Cloudflare's direct Git integration may still deploy; verify on the first run.

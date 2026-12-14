@@ -20,8 +20,8 @@ IMAGES = ROOT / 'public/images/articles'
 DIAGRAMS = ROOT / 'scripts/diagrams'
 PLAN = json.loads((ROOT / 'scripts/editorial_plan.json').read_text(encoding='utf-8'))
 CATEGORIES = {'SRE', 'Platform Engineering', 'Distributed Systems', 'Observability', 'AI & Automation'}
-MODEL = os.getenv('OPENAI_MODEL', 'gpt-5')
-FALLBACK_MODEL = 'gpt-5-mini'
+MODEL = os.getenv('OPENAI_MODEL', 'gpt-6.2-sol')
+FALLBACK_MODEL = 'gpt-6.1-terra'
 # Shared writing rules for every prompt that produces article text; each one
 # addresses a recurring reason the technical reviewer rejected drafts.
 CODE_RULES = (
@@ -77,6 +77,11 @@ def _ask_llm(system, user):
             break
         except urllib.error.HTTPError as exc:
             if exc.code not in {429, 500, 502, 503, 504} or api_attempt == 3:
+                try:
+                    detail = exc.read().decode('utf-8', 'replace')[:500]
+                except Exception:
+                    detail = ''
+                print(f'OpenAI API error {exc.code} for model {MODEL}: {detail}', flush=True)
                 raise
             print(f'OpenAI API returned {exc.code}; retrying', flush=True)
         except (urllib.error.URLError, TimeoutError) as exc:
